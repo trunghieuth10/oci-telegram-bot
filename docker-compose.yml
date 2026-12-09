@@ -1,0 +1,17 @@
+services:
+  oci-bot:
+    build:
+      context: .
+      network: host
+    container_name: oci-telegram-bot
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp

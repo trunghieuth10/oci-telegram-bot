@@ -1,0 +1,25 @@
+[Unit]
+Description=TeleOCI Multi-Tenant Oracle Cloud Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=teleoci
+Group=teleoci
+WorkingDirectory=/opt/oci-telegram-bot
+EnvironmentFile=/opt/oci-telegram-bot/.env
+ExecStart=/opt/oci-telegram-bot/.venv/bin/python -m oci_bot.main
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/oci-telegram-bot/data
+
+[Install]
+WantedBy=multi-user.target
